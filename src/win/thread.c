@@ -163,6 +163,8 @@ int uv_thread_create_ex(uv_thread_t* tid,
     GetNativeSystemInfo(&sysinfo);
     pagesize = (size_t)sysinfo.dwPageSize;
     /* Round up to the nearest page boundary. */
+    if (stack_size > SIZE_MAX - (pagesize - 1))
+      return UV_EINVAL;
     stack_size = (stack_size + pagesize - 1) &~ (pagesize - 1);
 
     if ((unsigned)stack_size != stack_size)
